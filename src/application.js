@@ -126,9 +126,17 @@ export function initApplication() {
       await send(form, getPhoneNumber())
       form.reset()
       form.hidden = true
-      status.textContent = '¡Recibida! Te escribo por WhatsApp.'
+      const link = document.createElement('a')
+      link.className = 'apply'
+      link.href = 'https://wa.me/message/VFFRJ2BVQL2PN1'
+      link.textContent = 'Abrir WhatsApp'
+      status.replaceChildren('¡Recibida! Te llevo a WhatsApp…', link)
       status.classList.add('received')
       status.focus()
+      const redirect = setTimeout(() => {
+        window.location.href = link.href
+      }, 2000)
+      link.addEventListener('click', () => clearTimeout(redirect))
     } catch {
       status.textContent = 'No se envió. Revisa tu conexión e inténtalo de nuevo.'
     } finally {

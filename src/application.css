@@ -481,6 +481,10 @@ body:has(#country-picker[open]) {
   outline: none;
 }
 
+.received .apply {
+  font-size: 16px;
+}
+
 .received::before {
   content: '✓';
   width: 72px;

@@ -1,0 +1,84 @@
+.investment {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: min(100svh, 900px);
+  padding: 32px var(--gutter) 72px;
+  text-align: center;
+}
+
+.price-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(300px, min(60vw, 67svh), 600px);
+}
+
+.planet-slot {
+  position: absolute;
+  width: min(970px, 98vw, 110svh);
+  aspect-ratio: 1800 / 1088;
+  pointer-events: none;
+}
+
+.planet-slot img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.network.live ~ .investment .planet-slot img {
+  opacity: 0;
+}
+
+.price-stage .label {
+  position: absolute;
+  bottom: calc(50% + clamp(58px, min(8vw, 13svh), 115px));
+  margin: 0;
+}
+
+.price {
+  --flash: 0;
+  position: relative;
+  font-size: clamp(40px, min(14vw, 11svh), 92px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  text-shadow: 0 0 24px rgb(235 81 40 / calc(.22 + .78 * var(--flash))),
+    0 0 65px rgb(255 122 77 / var(--flash));
+}
+
+.price::before {
+  content: '';
+  position: absolute;
+  inset: -45% -30%;
+  z-index: -1;
+  background: radial-gradient(ellipse, rgb(235 81 40 / 45%), transparent 65%);
+  opacity: var(--flash);
+}
+
+.investment-copy {
+  max-width: 560px;
+  color: var(--mist);
+  text-wrap: pretty;
+}
+
+.investment-copy p + p {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .investment {
+    min-height: min(93svh, 780px);
+  }
+
+  .price-stage .label {
+    bottom: calc(50% + min(27vw, 27svh));
+  }
+
+  .planet-slot {
+    width: min(106vw, 106svh);
+  }
+}

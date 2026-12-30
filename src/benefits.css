@@ -1,0 +1,133 @@
+.benefits {
+  position: relative;
+  padding: 0 var(--gutter) 72px;
+}
+
+.benefits-intro {
+  display: grid;
+  grid-template-columns: 62% 38%;
+  align-items: center;
+  min-height: 370px;
+}
+
+.benefits-heading h2 {
+  font-size: clamp(36px, 3.8vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.benefits-heading, .benefit {
+  --enter-y: 0px;
+  translate: 0 var(--enter-y);
+}
+
+.core-slot {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 365px);
+  aspect-ratio: 1;
+}
+
+.core-slot img {
+  position: absolute;
+  width: 145%;
+  height: 145%;
+  inset: -22.5%;
+  mask-image: radial-gradient(#000 50%, transparent 72%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.network.live ~ .benefits .core-slot img {
+  opacity: 0;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.benefit {
+  --edge: rgb(235 81 40 / 24%);
+  padding: 28px clamp(20px, 2.2vw, 32px);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  background:
+    linear-gradient(125deg, var(--night), #080504) padding-box,
+    linear-gradient(var(--edge), var(--edge)) border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .benefit {
+    transition: transform .35s ease-out;
+  }
+
+  .benefit.is-lit {
+    transition-duration: .12s;
+  }
+}
+
+.benefit.is-lit {
+  background:
+    linear-gradient(125deg, var(--night), #080504) padding-box,
+    radial-gradient(160px at var(--light-x) var(--light-y), #ff7a4d, var(--edge)) border-box;
+}
+
+.benefit h3 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin-bottom: 8px;
+}
+
+.benefit p {
+  color: var(--mist);
+  text-wrap: pretty;
+}
+
+@media (max-width: 1060px) {
+  .benefits-intro {
+    min-height: 310px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .benefits-intro {
+    grid-template-columns: 1fr;
+    margin-bottom: 32px;
+  }
+
+  .core-slot {
+    grid-row: 1;
+    width: min(70vw, 280px);
+  }
+
+  .benefits-heading {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+  }
+
+  .benefits-heading h2 {
+    font-size: clamp(30px, 8.4vw, 42px);
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .benefit {
+    padding: 24px;
+  }
+}

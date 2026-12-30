@@ -1,0 +1,301 @@
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --night: #140b08;
+  --orange: #eb5128;
+  --peach: #ffb199;
+  --mist: #c9bdb8;
+  --white: #ffffff;
+  --gutter: max(6vw, (100vw - 1200px) / 2);
+  color-scheme: dark;
+  font: 400 16px/26px Inter, system-ui, sans-serif;
+  background: var(--black);
+  color: var(--white);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+main {
+  position: relative;
+  overflow: clip;
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--gutter);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+nav a {
+  color: var(--peach);
+  font-size: 14px;
+  padding: 9px 0;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 6px;
+}
+
+header {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 72px var(--gutter) 120px;
+}
+
+.copy {
+  position: relative;
+  width: min(44vw, 570px);
+}
+
+.label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--peach);
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(38px, 4.25vw, 56px);
+  line-height: 1.0714;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.description {
+  color: var(--mist);
+  max-width: 530px;
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 20px 0 30px;
+}
+
+.apply {
+  display: inline-flex;
+  padding: 16px 30px;
+  border-radius: 999px;
+  border: 1px solid var(--orange);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--white);
+  background: radial-gradient(ellipse at 50% 130%, rgb(235 81 40 / 85%), var(--night) 68%);
+  box-shadow: 0 0 28px rgb(235 81 40 / 40%);
+}
+
+.apply:hover {
+  box-shadow: 0 0 40px rgb(235 81 40 / 65%);
+}
+
+.artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 30%, #0001 42%, #000 61%),
+              linear-gradient(transparent, #000 13%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.scene {
+  position: absolute;
+  top: 48%;
+  right: 0;
+  width: min(81vw, 1420px);
+  aspect-ratio: 1800 / 1088;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent),
+              linear-gradient(90deg, transparent, #000 22%);
+  mask-composite: intersect;
+}
+
+.scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.network {
+  --left: 14%;
+  --middle: 28%;
+  --right: 52%;
+  --reveal: 0;
+  --sky: 0;
+  --orbit: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center;
+  mask-image: linear-gradient(transparent, #000 12%, #000 calc(78% + 10% * var(--sky)), transparent),
+              linear-gradient(90deg, transparent calc(var(--left) * (1 - var(--reveal))),
+                rgb(0 0 0 / calc(.07 + .93 * var(--reveal))) calc(var(--middle) - 17% * var(--orbit)),
+                #000 var(--right), #000 calc(78% + 12% * var(--orbit)), rgb(0 0 0 / calc(1 - var(--reveal))));
+  mask-composite: intersect;
+}
+
+.astronaut {
+  opacity: 0;
+}
+
+.scene.live .poster {
+  opacity: calc(.12 * var(--figure-opacity, 1));
+  filter: blur(14px);
+}
+
+.network.live {
+  opacity: 1;
+}
+
+.scene.live .astronaut {
+  opacity: var(--figure-opacity, 1);
+}
+
+/* Contorno del traje en coordenadas relativas a la foto original. */
+.astronaut {
+  clip-path: polygon(
+    100% 30.05%, 98.61% 25%, 98.22% 22.79%, 96.72% 19.03%, 94.39% 13.97%,
+    93.22% 13.05%, 91.67% 13.51%, 91.28% 12.87%, 90.22% 12.59%,
+    87.78% 14.06%, 84.67% 16.45%, 84.11% 18.38%, 82.5% 15.99%,
+    81.89% 15.35%, 79.83% 14.15%, 77.44% 13.69%, 74.89% 14.25%,
+    72.61% 15.62%, 70.94% 17.1%, 69.22% 19.21%, 68.11% 21.6%,
+    67.89% 23.53%, 68.28% 25.28%, 67.94% 28.12%, 67.89% 31.89%,
+    68.39% 36.67%, 69.33% 39.43%, 70.94% 42.19%, 72.39% 43.84%,
+    72.28% 45.59%, 72.83% 46.69%, 74.56% 47.61%, 75.39% 51.19%,
+    74.78% 53.03%, 73.22% 53.4%, 70.89% 52.11%, 69.72% 51.65%,
+    67.28% 50.92%, 65% 50.55%, 63.83% 51.1%, 61.83% 50.55%,
+    59.89% 48.9%, 57.67% 46.78%, 56.89% 46.69%, 56.44% 47.52%,
+    53.78% 46.6%, 52.89% 46.69%, 52.72% 47.24%, 52.89% 47.98%,
+    56.28% 49.45%, 53.89% 49.26%, 52.33% 49.45%, 51.67% 50%,
+    51.72% 50.83%, 52.44% 51.38%, 55.39% 51.65%, 52.72% 52.48%,
+    52.06% 53.12%, 52.06% 53.95%, 52.72% 54.6%, 55.67% 54.41%,
+    53.56% 55.7%, 53.17% 56.53%, 53.61% 57.44%, 55.39% 56.62%,
+    56.67% 56.89%, 60.83% 59.19%, 61.22% 60.48%, 62.5% 61.03%,
+    66.72% 63.24%, 69.17% 64.8%, 71.56% 64.98%, 73.22% 66.54%,
+    76% 67.37%, 77.06% 70.22%, 75.89% 71.69%, 73.39% 75.46%,
+    71.44% 79.69%, 70.72% 83.36%, 70.83% 85.11%, 71.33% 86.21%,
+    71.94% 86.21%, 72.44% 83.09%, 72.5% 86.31%, 72.94% 87.5%,
+    73.61% 87.13%, 74% 84.1%, 74.11% 86.67%, 74.67% 87.87%,
+    75.39% 87.22%, 75.83% 84.74%, 76.06% 82.35%, 76.72% 80.79%,
+    78.06% 78.77%, 79.17% 77.76%, 80% 82.26%, 81.17% 85.66%,
+    81.5% 87.78%, 82.39% 89.25%, 83.06% 89.61%, 83.78% 90.81%,
+    84.56% 91.82%, 85.33% 93.84%, 84.83% 100%, 100% 100%
+  );
+}
+
+@media (max-width: 960px) {
+  .network {
+    --left: 16%;
+    --middle: 36%;
+    --right: 54%;
+  }
+
+  .artwork {
+    mask-image: linear-gradient(90deg, transparent 32%, #0001 48%, #000 63%),
+                linear-gradient(transparent, #000 13%, #000 80%, transparent);
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: .18em;
+  }
+}
+
+@media (max-width: 760px) {
+  nav {
+    padding-block: 10px;
+  }
+
+  header {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 0 64px;
+  }
+
+  .artwork {
+    position: relative;
+    width: 100%;
+    height: max(50vw, clamp(220px, 36svh, 400px));
+    mask-image: linear-gradient(transparent, #000 9%, #000 76%, transparent);
+  }
+
+  .scene {
+    width: max(100%, 1.655 * clamp(220px, 36svh, 400px));
+    top: 50%;
+    mask-image: linear-gradient(transparent, #000 10%, #000 78%, transparent);
+  }
+
+  .network {
+    mask-image: linear-gradient(transparent, #000 10%, #000 calc(78% + 10% * var(--sky)), transparent),
+                linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--reveal))), #000 calc(24% - 16% * var(--orbit)),
+                  #000 calc(76% + 16% * var(--orbit)), rgb(0 0 0 / calc(1 - var(--reveal))));
+  }
+
+  .copy {
+    width: min(88%, 530px);
+    margin-top: 8px;
+  }
+
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: -32px -100vw -64px;
+    z-index: -1;
+    background: linear-gradient(transparent, #000 32px, #000 calc(100% - 64px), transparent);
+  }
+
+  h1 {
+    font-size: clamp(30px, 9.2vw, 46px);
+    line-height: 1.1;
+  }
+
+  .description {
+    margin: 16px 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene > *, .network {
+    transition: opacity .65s ease;
+  }
+
+  .apply {
+    transition: box-shadow .2s ease;
+  }
+}
